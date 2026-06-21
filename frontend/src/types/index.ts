@@ -18,6 +18,7 @@ export interface Application {
   source?: string;
   status: ApplicationStatus;
   notes?: string;
+  announcement_link?: string;
   created_at: string;
   updated_at: string;
 }

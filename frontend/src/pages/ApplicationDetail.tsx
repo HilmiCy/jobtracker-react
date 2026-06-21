@@ -178,6 +178,21 @@ const ApplicationDetail = () => {
                   {application.source || 'N/A'}
                 </div>
               </div>
+              {application.announcement_link && (
+                <div className="space-y-1 col-span-1 sm:col-span-2">
+                  <p className="text-xs text-gray-500 uppercase font-medium">{t('announcement_link')}</p>
+                  <div className="flex items-center text-sm font-medium">
+                    <a 
+                      href={application.announcement_link.startsWith('http') ? application.announcement_link : `https://${application.announcement_link}`} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="text-blue-600 hover:text-blue-800 hover:underline break-all"
+                    >
+                      {application.announcement_link}
+                    </a>
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="mt-8 space-y-4">

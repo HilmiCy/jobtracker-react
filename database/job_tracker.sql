@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS applications (
     source VARCHAR(100),
     status ENUM('Applied', 'Screening', 'Interview', 'Test', 'Offering', 'Accepted', 'Rejected', 'No Response') DEFAULT 'Applied',
     notes TEXT,
+    announcement_link VARCHAR(500),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );

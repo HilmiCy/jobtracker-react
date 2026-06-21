@@ -65,8 +65,8 @@ function handleApplications($method, $id, $pdo) {
             break;
         case 'POST':
             $input = json_decode(file_get_contents('php://input'), true);
-            $sql = "INSERT INTO applications (company_name, position, job_category, location, application_date, source, status, notes) 
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+            $sql = "INSERT INTO applications (company_name, position, job_category, location, application_date, source, status, notes, announcement_link) 
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 $input['company_name'],
@@ -76,7 +76,8 @@ function handleApplications($method, $id, $pdo) {
                 $input['application_date'],
                 $input['source'] ?? null,
                 $input['status'] ?? 'Applied',
-                $input['notes'] ?? null
+                $input['notes'] ?? null,
+                $input['announcement_link'] ?? null
             ]);
             $newId = $pdo->lastInsertId();
             
@@ -95,7 +96,7 @@ function handleApplications($method, $id, $pdo) {
             $stmtOld->execute([$id]);
             $oldStatus = $stmtOld->fetchColumn();
 
-            $sql = "UPDATE applications SET company_name=?, position=?, job_category=?, location=?, application_date=?, source=?, status=?, notes=? WHERE id=?";
+            $sql = "UPDATE applications SET company_name=?, position=?, job_category=?, location=?, application_date=?, source=?, status=?, notes=?, announcement_link=? WHERE id=?";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 $input['company_name'],
@@ -106,6 +107,7 @@ function handleApplications($method, $id, $pdo) {
                 $input['source'],
                 $input['status'],
                 $input['notes'],
+                $input['announcement_link'],
                 $id
             ]);
 

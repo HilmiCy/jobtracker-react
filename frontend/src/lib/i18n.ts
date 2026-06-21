@@ -61,6 +61,9 @@ const resources = {
       list_view: "List View",
       board_view: "Board View",
       export_excel: "Export Excel",
+      announcement_link: "Announcement Link",
+      announcement_websites: "Announcement Websites",
+      placeholder_announcement_link: "e.g. https://linkedin.com/jobs/view/...",
     }
   },
   id: {
@@ -121,6 +124,9 @@ const resources = {
       list_view: "Tampilan Daftar",
       board_view: "Tampilan Papan",
       export_excel: "Ekspor Excel",
+      announcement_link: "Link Pengumuman",
+      announcement_websites: "Website Pengumuman Lowongan",
+      placeholder_announcement_link: "misal: https://linkedin.com/jobs/view/...",
     }
   }
 };
